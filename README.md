@@ -12,7 +12,7 @@ make
 ./push_swap "3 1 2"
 ```
 
-Both forms are accepted. The program prints one operation per line, and nothing if the input is already sorted.
+Both forms are accepted. Anything but different integers prints `Error` on standard error. Otherwise the program prints one operation per line, and nothing if the input is already sorted.
 
 | Operation | Effect |
 |---|---|
@@ -23,7 +23,7 @@ Both forms are accepted. The program prints one operation per line, and nothing 
 
 ## Algorithm
 
-- **Up to 5 elements:** hand-written cases for each size.
+- **Up to 5 elements:** the smallest elements wait in B until three are left. Those are sorted directly, then the others go back on top.
 - **More than 5 elements:** values are replaced by their rank, then sorted with a binary LSD radix sort. For each bit, elements with a 0 are pushed to B, the others are rotated in A, and B is pushed back.
 
 Radix sort takes the same number of operations for every unsorted input of a given size:
@@ -39,13 +39,16 @@ The counts for 3 and 5 cover every permutation. The others were measured on rand
 
 ## Limitations
 
-- Error messages are written to standard output, not standard error.
+- Radix sort is simple and predictable, but it needs more operations than algorithms that choose the cheapest move for each element.
 - There is no `checker` program (bonus part).
 
 ## Structure
 
 | Path | Content |
 |---|---|
-| `srcs/` | Entry point, stack operations, small sorts and radix sort |
-| `utils/` | Argument parsing, indexing and list helpers |
+| `srcs/main.c` | Chooses the sort for the size of the input |
+| `srcs/parse.c` | Checks the arguments and fills stack A |
+| `srcs/stack.c` | List helpers and ranks |
+| `srcs/operations.c` | The operations, each prints its name |
+| `srcs/small_sort.c`, `srcs/radix_sort.c` | The two sorting algorithms |
 | `libft/` | Bundled copy of my C library |

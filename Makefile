@@ -10,54 +10,37 @@
 #                                                                              #
 # **************************************************************************** #
 
+NAME = push_swap
+
+SRCS = srcs/main.c srcs/parse.c srcs/stack.c srcs/operations.c \
+	srcs/small_sort.c srcs/radix_sort.c
+OBJS = $(SRCS:srcs/%.c=objs/%.o)
+
+LIBFT = libft/libft.a
+
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -Iincludes -Ilibft
 
-OBJDIR = objs
-INCDIR = includes libft
-SRCDIR = srcs
-UTILDIR = utils
-INCLUDES = $(addprefix -I, $(INCDIR))
+all: $(NAME)
 
-SRC = srcs/main.c srcs/push.c srcs/radix_sort.c srcs/reverse_rotate.c \
-	srcs/rotate.c srcs/sort.c srcs/swap.c \
-	utils/cmd_utils.c utils/ft_lstutils.c utils/index.c utils/sort_utils.c \
-	utils/utils.c
-OBJ = $(addprefix $(OBJDIR)/, $(notdir $(SRC:.c=.o)))
+$(NAME): $(LIBFT) $(OBJS)
+	$(CC) $(OBJS) $(LIBFT) -o $(NAME)
 
-TARGET = push_swap
+objs/%.o: srcs/%.c includes/push_swap.h
+	@mkdir -p objs
+	$(CC) $(CFLAGS) -c $< -o $@
 
-all: $(OBJDIR) libft $(TARGET)
-
-$(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -Llibft -lft -o $(TARGET)
-
-$(OBJDIR)/%.o: $(SRCDIR)/%.c
-	@mkdir -p $(OBJDIR)
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
-
-$(OBJDIR)/%.o: $(UTILDIR)/%.c
-	@mkdir -p $(OBJDIR)
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
-
-$(OBJDIR)/%.o: libft/%.c
-	@mkdir -p $(OBJDIR)
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
-
-libft:
+$(LIBFT):
 	$(MAKE) -C libft
 
 clean:
-	rm -rf $(OBJDIR)
-	$(MAKE) clean -C libft
+	rm -rf objs
+	$(MAKE) -C libft clean
 
 fclean: clean
-	rm -rf $(TARGET)
-	$(MAKE) fclean -C libft
+	rm -f $(NAME)
+	$(MAKE) -C libft fclean
 
 re: fclean all
 
-$(OBJDIR):
-	@mkdir -p $(OBJDIR)
-
-.PHONY: all clean fclean re libft
+.PHONY: all clean fclean re
