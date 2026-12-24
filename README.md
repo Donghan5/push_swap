@@ -39,7 +39,6 @@ The counts for 3 and 5 cover every permutation. The others were measured on rand
 
 ## Limitations
 
-- Negative numbers and an explicit `+` sign are rejected as invalid input.
 - Error messages are written to standard output, not standard error.
 - There is no `checker` program (bonus part).
 

@@ -6,7 +6,7 @@
 /*   By: donghank <donghank@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/08/02 11:35:58 by donghank          #+#    #+#             */
-/*   Updated: 2024/08/14 13:36:47 by donghank         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:33:34 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,15 +68,16 @@ int	ft_atoll(const char *str)
 	{
 		if (*str == '-')
 			sign = -1;
+		str++;
 	}
-	while (ft_isdigit(*str))
+	while (ft_isdigit(*str) && result <= 2147483648)
 	{
 		result = result * 10 + (*str - '0');
 		str++;
 		digit_check++;
 	}
-	if (*str != '\0' || (sign * result) > 2147483647 || \
-	(sign * result) < -2147483648 || digit_check == 0)
+	if (*str != '\0' || (sign * result) > 2147483647
+		|| (sign * result) < -2147483648 || digit_check == 0)
 		return (error_with_exit("Over the range or not a digit"), 0);
 	return ((int)(sign * result));
 }
